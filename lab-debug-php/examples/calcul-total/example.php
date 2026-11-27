@@ -8,11 +8,14 @@ function calculerTotal(float $prix, int $quantite): float
 
 function calculerTotalCorrige(float $prix, int $quantite): float
 {
-    return $prix * $quantite;
+    return $prix * $quantite ;
 }
 
 $prix = 25.0;
 $quantite = 3;
+var_dump($prix);
+var_dump($quantite);
+
 $total = calculerTotal($prix, $quantite);
 $totalCorrige = calculerTotalCorrige($prix, $quantite);
 

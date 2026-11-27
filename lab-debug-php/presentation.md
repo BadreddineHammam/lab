@@ -37,115 +37,115 @@ style: |
 
 <!-- _class: title -->
 
-<div class="logos"><img src="../lab-product-backlog/images/ofppt-logo.png" alt="Logo OFPPT"><img src="../lab-product-backlog/images/solicode-logo.png" alt="Logo Solicode"></div>
+<div class="logos"><img src="../lab-product-backlog/images/ofppt-logo.png" alt="OFPPT Logo"><img src="../lab-product-backlog/images/solicode-logo.png" alt="Solicode Logo"></div>
 
 # lab-debug-php
-## Trouver un problème dans un code PHP
+## Finding a Problem in PHP Code
 
-**Étudiant :** Mohammed Yassir Mesbahi  
-**Encadrant :** ES-SARRAJ Fouad
+**Student:** Badreddine Hammam  
+**Instructor:** ES-SARRAJ Fouad
 
 ---
 
 ## Plan
 
-1. Introduction et stack technique
-2. Définitions
-3. Problème
-4. Solution et démonstration
+1. Introduction and Technical Stack
+2. Definitions
+3. Problem
+4. Solution and Demonstration
 
 ---
 
-## Introduction et stack technique
+## Introduction and Technical Stack
 
-Ce lab montre comment chercher un problème dans un code PHP.
+This lab shows how to search for a problem in PHP code.
 
-- PHP CLI lance le programme dans le terminal.
-- `php -l` vérifie la syntaxe.
-- `var_dump` affiche les valeurs.
-- Xdebug peut aider avec des points d'arrêt.
+- PHP CLI runs the program in the terminal.
+- `php -l` checks the syntax.
+- `var_dump` displays values.
+- Xdebug can help with breakpoints.
 
-**Version vérifiée :** PHP 8.4.25  
-**Prérequis :** PHP 8.0 ou plus
+**Verified version:** PHP 8.4.25  
+**Requirements:** PHP 8.0 or higher
 
 ---
 
-## Démarrage rapide
+## Quick Start
 
-Depuis le dossier `lab-debug-php` :
+From the `lab-debug-php` folder:
 
 ```bash
 php -v
 php -r "echo 'Hello, PHP!', PHP_EOL;"
 ```
 
-Le résultat du deuxième test est `Hello, PHP!`.
+The result of the second test is `Hello, PHP!`.
 
 ---
 
-## Définitions
+## Definitions
 
-- **Déboguer** : chercher la cause d'un problème dans le code.
-- **Erreur de syntaxe** : PHP ne peut pas lire le code.
-- **Erreur d'exécution** : un problème arrive quand le code fonctionne.
-- **Valeur** : le contenu d'une variable.
-- **Trace** : la liste des appels avant une exception.
-- **Point d'arrêt** : une pause dans le code avec un débogueur.
+- **Debugging:** Finding the cause of a problem in the code.
+- **Syntax error:** PHP cannot read the code.
+- **Runtime error:** A problem occurs while the code is running.
+- **Value:** The content of a variable.
+- **Trace:** The list of calls leading to an exception.
+- **Breakpoint:** A pause in the code controlled by a debugger.
 
 ---
 
 <!-- _class: dark -->
 
-## Problème
+## Problem
 
-**Besoin :** savoir exactement où se trouve un problème dans un code PHP.
+**Need:** Find exactly where a problem occurs in PHP code.
 
-Le message d'erreur ou le comportement précis du programme n'a pas été donné.
-L'exemple suivant est une démonstration simple. Ce n'est pas le code réel de l'étudiant.
+The error message or the program's exact behavior was not provided.
+The following example is a simple demonstration. It is not the student's actual code.
 
 ---
 
-## Étape 1 : vérifier la syntaxe
+## Step 1: Check the Syntax
 
-Dans le terminal, lancer :
+In the terminal, run:
 
 ```bash
 php -l examples/calcul-total/example.php
 ```
 
-PHP indique si le fichier contient une erreur de syntaxe.
-S'il y a une erreur, lire le nom du fichier et le numéro de ligne.
+PHP indicates whether the file contains a syntax error.
+If there is an error, read the file name and line number.
 
 ---
 
-## Étape 2 : vérifier les valeurs
+## Step 2: Check the Values
 
-`var_dump` affiche le type et la valeur d'une variable :
+`var_dump` displays a variable's type and value:
 
 ```php
 var_dump($prix);
 var_dump($quantite);
 ```
 
-Ajouter ces lignes avant le calcul.
-Elles aident à voir les valeurs reçues par le code.
+Add these lines before the calculation.
+They help reveal the values received by the code.
 
 ---
 
-## Démonstration : trouver l'erreur
+## Demonstration: Finding the Error
 
-Le prix est `25`. La quantité est `3`.
-Le résultat attendu est `75`.
+The price is `25`. The quantity is `3`.
+The expected result is `75`.
 
 ```php
 function calculerTotal(float $prix, int $quantite): float
 {
-    return $prix + $quantite; // Erreur volontaire
+    return $prix + $quantite; // Intentional error
 }
 ```
 
-`var_dump` montre que les entrées sont correctes.
-Le calcul fautif est dans cette fonction : elle additionne les valeurs.
+`var_dump` shows that the inputs are correct.
+The faulty calculation is in this function: it adds the values.
 
 ---
 
@@ -153,20 +153,20 @@ Le calcul fautif est dans cette fonction : elle additionne les valeurs.
 
 ## Solution
 
-Suivre ces étapes :
+Follow these steps:
 
-1. Reproduire le problème.
-2. Lire le message et le numéro de ligne.
-3. Vérifier la syntaxe avec `php -l`.
-4. Afficher les valeurs avec `var_dump`.
-5. Trouver la première valeur incorrecte.
-6. Corriger la ligne et relancer le programme.
+1. Reproduce the problem.
+2. Read the message and line number.
+3. Check the syntax with `php -l`.
+4. Display values with `var_dump`.
+5. Find the first incorrect value.
+6. Fix the line and rerun the program.
 
-Pour le calcul de l'exemple, il faut multiplier le prix par la quantité :
+In this example, multiply the price by the quantity:
 
 ```php
 return $prix * $quantite;
 ```
 
-Une exception peut aussi afficher sa trace avec `getTraceAsString()`.
-Xdebug peut mettre le programme en pause sur un point d'arrêt.
+An exception can also display its trace with `getTraceAsString()`.
+Xdebug can pause the program at a breakpoint.
